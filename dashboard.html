@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Dashboard</title><link rel="stylesheet" href="style.css"></head><body data-view="dashboard"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="active">Dashboard</a><a data-page="forecast" href="forecast.html" class="">Forecast</a><a data-page="inventory" href="inventory.html" class="">Inventory</a><a data-page="pricing" href="pricing.html" class="">Pricing</a><a data-page="affinity" href="affinity.html" class="">Affinity</a></nav><button id="animate">Ⅱ Pause motion</button></div></header><main>
+<div hidden="hidden"><div class="row intro">
+<div><h1>Merchandising desk</h1></div>
+</div>
+<div class="grid">
+<div class="stack">
+<section>
+<div class="row"><span class="tag" id="sku"></span><small id="price"></small></div>
+<h2 id="name"></h2>
+<div class="metrics">
+<div><small>Next week · ML</small><strong id="forecast"></strong></div>
+<div><small>Last week sold</small><strong id="last"></strong></div>
+<div><small>4-week average</small><strong id="average"></strong></div>
+</div>
+<canvas id="chart" width="1200" height="430" role="img" aria-label="Weekly unit sales and next week forecast"></canvas>
+<div class="row"><small class="legend"><span><i class="dot"></i>Actual sales</span><span><i class="dot"></i>ML forecast</span></small><small id="error"></small></div>
+<details><summary>Weekly values &amp; backtest</summary><p id="history"></p></details>
+</section>
+<section>
+<h2>Frequently bought together</h2>
+<p class="muted">Select a product to inspect its forecast. Pairing uses the last 26 complete weeks.</p>
+<div id="pairs"></div>
+<small id="pairNote"></small>
+</section>
+</div>
+<section>
+<div class="row"><h2>Merchandising agent</h2><span class="tag">What-if</span></div>
+<p class="muted">Edit the sample assumptions below. Stock and cost are absent from the invoices.</p>
+<div class="inputs">
+<label>On hand · units<input id="stock" type="number" min="0" max="10000000" step="1"></label>
+<label>Inbound · units<input id="inbound" type="number" min="0" max="10000000" step="1" value="0"></label>
+<label>Unit cost · £<input id="cost" type="number" min="0.01" step="0.01" max="100000"></label>
+<label>Margin floor · %<input id="floor" type="number" min="0" max="99" value="25" step="1"></label>
+</div>
+<label>Cost of missing one sale vs one leftover unit
+<select id="penalty"><option value="1">Equal costs · 1:1</option><option value="2" selected>Stockout costs twice as much · 2:1</option><option value="4">Stockout costs four times as much · 4:1</option></select></label>
+<div class="result" aria-live="polite">
+<div class="tag">Suggested order</div><strong id="buy"></strong>
+<p id="orderReason"></p><hr>
+<b id="promo"></b><p id="offer"></p>
+</div>
+<div class="muted" id="why"></div>
+<p id="risk"></p>
+<div id="anchor"></div>
+</section>
+</div>
+<details id="methods"><summary>Model performance &amp; decision rules</summary><div id="report"></div></details>
+<div class="hero"><div class="wrap"><div class="copy">
+<div class="kicker">Retail intelligence　 /　 TEAM06</div>
+<h1>3D warehouse<br><em>Stock simulator.</em></h1>
+<p>Simulate stock, forecast weekly demand and see when to restock or test a discount across 200 products.</p>
+<button class="go" onclick="document.querySelector('main').scrollIntoView()">Open dashboard　↓</button>
+
+<div class="live"><output id="homeBadge"></output><div class="row"><span id="chosen"></span><b id="num"></b></div>
+<input type="range" min="0" max="600" id="quick" aria-label="Simulated stock on hand">
+<div class="row"><span id="goal"></span><output id="action"></output></div>
+<div class="presets" style="margin-top:15px"><button data-case="88">Low stock</button><button data-case="500">Surplus</button><button data-case="40">Protect margin</button></div>
+</div></div>
+</div></div>
+</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　01</span><a data-page="forecast" href="forecast.html" class="">Next · Forecast →</a></div><h1 id="heading">Dashboard</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>Upar status card chuno, phir SKU ya naam search karo. Restock se Inventory aur Review price se Pricing khulta hai. CSV mein poori filtered list aati hai. Neeche Product detail mein selected item ka summary hai. On hand abhi ka stock hai. Available mein incoming stock bhi judta hai. Stockout ka matlab shelf par zero hai, bhale hi shipment aa rahi ho.</p></details><p class="muted" id="period"></p><section class="board">
+<div class="row"><h2>Stock overview</h2><small>Simulation · 200 SKUs</small></div>
+<div id="healthCards"></div>
+<div class="row"><input type="search" aria-label="Filter stock list" placeholder="Filter by SKU or product" id="lookup"><button id="csvStock">Export filtered CSV ↓</button></div>
+<div class="stockScroll"><table><thead><tr><th>Product</th><th>Status</th><th>On hand</th><th>Inbound</th><th>Forecast</th><th>Target</th><th>Order</th><th>Action</th></tr></thead><tbody id="stockRows"></tbody></table></div>
+<div class="row"><small id="rangeText" aria-live="polite"></small><div><button id="back6">Previous</button> <button id="more6">Next</button></div></div>
+<details><summary>How we classify simulated stock</summary>
+<p>Invoices contain sales, not live inventory. Sample stock equals last week’s units sold, except Party Bunting starts at 88 for the demo. Inbound starts at zero. Adjusted values follow internal links during this scenario.</p>
+<p>Stockout means zero on hand, even when an incoming shipment covers the target. Low stock means available units (on hand plus inbound) fall below target. Overstock means above target with at least 1.5 weeks of demand or zero forecast. Optimal covers the remaining in-range stock. A discount still requires a margin and basket check.</p></details>
+</section>
+<h2 style="margin:30px 0 12px">Product detail</h2><div class="finder">
+<input type="search" id="query" aria-label="Search product" placeholder="Search SKU or product">
+<select id="product" aria-label="Selected product"></select>
+<button id="reset">Reset scenario</button>
+</div>
+<div id="notice" role="status"></div>
+<output id="healthBadge" aria-live="polite"></output><div id="panel"><div id="focus"><section><h2 id="summaryName"></h2><div id="metrics"></div><p id="summaryText"></p></section><button class="primary" id="export">Download decision ↓</button>
+</div><div class="scene"><canvas id="world" width="1280" height="960" aria-label="Interactive 3D inventory shelves"></canvas>
+<div class="caption"><span>Drag to rotate · Stock · target · forecast</span><button id="motion">Pause</button></div></div></div><footer class="muted">Online Retail II · Historical simulation · All prices in GBP · Review before acting</footer>
+</main>
+<script src="data.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="views.js"></script><script src="commerce.js"></script></body></html>
