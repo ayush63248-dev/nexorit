@@ -1,0 +1,31 @@
+<style>
+html{scroll-behavior:smooth}header{background:#07161d;border-bottom:1px solid #ffffff17}header button,.hero button{color:#dbf0ee;background:#142a32;border:1px solid #ffffff29;border-radius:30px;padding:10px 18px}header button:hover,.hero button:hover{background:#254450}.mark i{background:#bdff67}
+.hero{background:radial-gradient(ellipse at 75% 48%,#16454b,transparent 53%),#07161d;color:#f1f6f4;overflow:hidden}
+.wrap{max-width:1190px;margin:auto;padding:0 28px;display:grid;grid-template-columns:43% 57%;align-items:center}
+.copy{padding:54px 0;position:relative;z-index:1}
+.kicker,.caption{font:600 11px monospace;letter-spacing:1.6px;color:#a4d4cc;text-transform:uppercase}.kicker:before{content:"";display:inline-block;border-radius:50%;width:8px;height:8px;margin-right:9px;background:#bdff67;box-shadow:0 0 14px #bdff67}
+.hero h1{font-size:clamp(46px,5vw,73px);line-height:1;letter-spacing:-.055em;margin:23px 0}.hero em{font-style:normal;color:#bdff67}
+.hero p{color:#b7cbd0;font-size:16px;max-width:400px;margin-bottom:23px}
+.hero .go{background:#bdff67;color:#10221d;border:none}.go:hover{background:#deffac}
+.scene{position:relative;min-width:0}#world{width:100%;display:block;aspect-ratio:640/480;touch-action:pan-y;cursor:grab;max-width:none;background:none;border:none;margin:0;height:auto}
+.caption{display:flex;align-items:center;justify-content:space-between;letter-spacing:.6px;padding:0 8px 15px}.caption button{font-size:12px;padding:6px 14px}
+#quick{width:100%;accent-color:#beff69;padding:0;margin:10px 0;display:block}.live{margin:30px 0 0;max-width:392px;border-top:1px solid #ffffff26;padding-top:16px}.live b{color:#bdff67}.live .row{font-size:13px}.live output{font-weight:bold}.hero .presets button{padding:6px 14px;font-size:12px}.presets{display:flex;gap:7px;flex-wrap:wrap}
+dialog{border:0;width:97vw;height:96vh;padding:0;background:#edf3f4}dialog iframe{width:100%;height:calc(100% - 52px);border:none}dialog::backdrop{background:#04141ce8}
+@media(max-width:760px){.wrap{grid-template-columns:100%;padding:0 18px}.copy{padding:32px 0 0}.hero h1{font-size:46px;margin:14px 0}.hero p{font-size:14px;margin-bottom:14px}.live{margin-top:16px}.caption{font-size:9px}.brand{font-size:16px}header>div{padding:0 16px}header button{font-size:12px;padding:8px 10px}.hero button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><button id="slides">View research ↗</button></div></header>
+<div class="hero"><div class="wrap"><div class="copy">
+<div class="kicker">Retail intelligence　 /　 TEAM06</div>
+<h1>3D warehouse<br><em>Stock simulator.</em></h1>
+<p>Simulate stock, forecast weekly demand and see when to restock or test a discount across 200 products.</p>
+<button class="go" onclick="document.querySelector('main').scrollIntoView()">Open dashboard　↓</button>
+<button id="model">Try blend ⇄</button>
+<div class="live"><output id="homeBadge"></output><div class="row"><span id="chosen"></span><b id="num"></b></div>
+<input type="range" min="0" max="600" id="quick" aria-label="Simulated stock on hand">
+<div class="row"><span id="goal"></span><output id="action"></output></div>
+<div class="presets" style="margin-top:15px"><button data-case="88">Low stock</button><button data-case="500">Surplus</button><button data-case="40">Protect margin</button></div>
+</div></div>
+<div class="scene"><canvas id="world" width="1280" height="960" aria-label="Interactive 3D inventory shelves"></canvas>
+<div class="caption"><span>Drag to rotate · full at 2× target</span><button id="motion">Pause</button></div></div></div></div>
+<dialog id="deck"><button onclick="el('deck').close()">← Back to warehouse</button><iframe title="Research presentation"></iframe></dialog>

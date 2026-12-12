@@ -33,7 +33,7 @@
  card.innerHTML='<div class="art"><img alt="" src="'+icon+'.svg"><span class="tone'+status+'">'+labels[status]+'</span></div><div class="descr"><small></small><h3></h3><div class="row"><strong>'+money(p.price)+'</strong><b>Manage →</b></div></div>';
  card.querySelector('h3').textContent=p.name.toLowerCase();card.querySelector('small').textContent='SKU '+p.code+' · '+stock+' on hand';host.append(card)
  }
- put('shopCount',(pool.length?(offsetShop+1)+'–'+Math.min(pool.length,offsetShop+4)+' of '+pool.length:'No matches')+' · Sample inventory · Median prices · Illustrative artwork');
+ put('shopCount',(pool.length?(offsetShop+1)+'–'+Math.min(pool.length,offsetShop+4)+' of '+pool.length:'No matches')+' · Inventory demo · Median prices · Illustrative artwork');
  el('prevShop').disabled=!offsetShop;el('nextShop').disabled=offsetShop+4>=pool.length
  }
  el('shopQuery').oninput=()=>{offsetShop=0;renderShop()};

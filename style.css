@@ -209,3 +209,8 @@ article i,.dot{background:#904587}
 @media(max-width:780px){.shop{padding:15px}.introShop{padding:24px}.merch{grid-template-columns:1fr}.showcase{height:208px;width:310px;max-width:100%;margin:auto}.showcase img{width:61%}.introShop a{padding:10px;font-size:13px}.introShop h1{font-size:50px}#products{grid-template-columns:1fr 1fr;gap:9px}.art img{height:107px}.descr{padding:11px}.descr h3{font-size:14px;min-height:64px}.descr small{font-size:11px}.descr strong{font-size:18px}.descr .row{gap:5px}.shopTop h2{font-size:24px}header>div{gap:9px}header nav{gap:12px;justify-content:flex-start}#animate,#model{font-size:11px;padding:6px 8px}.brand{font-size:14px;gap:7px}.hero h1{font-size:34px}}
 body.still *,body.still *:before,body.still *:after{animation-play-state:paused!important}
 body.still :is(section,article,details,aside,.tiles a){animation:none}
+.ledgerBar{text-align:center;padding:7px;background:#fff0cc;color:#632d38;font-size:13px;font-weight:600}
+#ledgerPanel{background:#fffcfa;border:2px solid #e6bfd7}#ledgerPanel a,#moveNote{color:#922344;font-weight:700}
+#ledgerPanel p{margin:12px 0}#ledgerPanel strong{font-size:23px;color:#532456}
+#moveForm{display:flex;align-items:end;flex-wrap:wrap;gap:12px}
+#moveForm label{flex:1;min-width:155px}#moveForm button{padding:12px 20px;margin:0}#ledgerPanel table{min-width:470px}

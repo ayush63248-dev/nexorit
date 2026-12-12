@@ -86,6 +86,7 @@ function select(p) {
     }
     put("pairNote",p.rules.length ? "Lift compares the partner’s frequency in these baskets with its frequency across all baskets." : "No pair meets the minimum evidence threshold.");
     reset(true);
+    if(window.selectLedger)window.selectLedger();
 }
 
 function reset(restore=false) {

@@ -6,7 +6,7 @@ for(const entry of (params.get('edits')||'').split('~')){
  const [s,i,r]=raw.map(Number);
  if(raw.length===3 && [s,i].every(n=>Number.isInteger(n)&&n>=0&&n<=10000000)&&[1,2,4].includes(r))edits.set(sku,[s,i,r]);
 }
-function sample(p){return [p.code==='47566'?88:p.units.at(-1),0,2]}
+function sample(p){return [window.ledger?.[p.code]?.units??(p.code==='47566'?88:p.units.at(-1)),0,2]}
 function positionFor(p,stock,inbound,ratio){
  const available=stock+inbound;
  const scenarios=p.errors.map(e=>Math.max(0,Math.round(p.forecast+e))).sort((a,b)=>a-b);
@@ -31,7 +31,7 @@ function updateHealth(){
  if(badge){
   const key=decision?positionFor(current,decision.stock,decision.inbound,+el('penalty').value).status:-1;
   badge.className='healthBadge tone'+key;
-  badge.textContent=key<0?'Check inputs':labels[key]+' · '+(edits.has(current.code)?'Adjusted scenario':'Sample stock');
+  badge.textContent=key<0?'Check inputs':labels[key]+' · '+(edits.has(current.code)?'Preview':window.ledger?'Saved stock':'Sample stock');
  }
  if(page==='dashboard')drawList()
 }
@@ -55,7 +55,7 @@ function drawList(){
   const tr=document.createElement('tr');
   function cell(v){const td=document.createElement('td');td.textContent=v;tr.append(td);return td}
   const name=cell(''),code=document.createElement('small');
-  name.textContent=x.p.name.toLowerCase();code.textContent=x.p.code+(edits.has(x.p.code)?' · Adjusted':' · Sample');name.append(code);
+  name.textContent=x.p.name.toLowerCase();code.textContent=x.p.code+(edits.has(x.p.code)?' · Preview':window.ledger?' · Saved':' · Sample');name.append(code);
   cell(labels[x.status]).className='tone'+x.status;
   [x.stock,x.inbound,Math.round(x.p.forecast),x.target,x.order].forEach(cell);
   const a=document.createElement('a'),dest=x.status===3?'pricing':'inventory';
@@ -74,7 +74,7 @@ if(page==='dashboard'){
  el('back6').onclick=()=>{offset-=6;drawList()};
  el('more6').onclick=()=>{offset+=6;drawList()};
  el('csvStock').onclick=()=>{
-  const out=[['SKU','Product','Status','On hand','Inbound','Forecast','Target','Order','Simulation','Model'],...matched.map(x=>[x.p.code,x.p.name,labels[x.status],x.stock,x.inbound,x.p.forecast,x.target,x.order,edits.has(x.p.code)?'Adjusted':'Sample',blended?'Blend':'Original'])];
+  const out=[['SKU','Product','Status','On hand','Inbound','Forecast','Target','Order','Simulation','Model'],...matched.map(x=>[x.p.code,x.p.name,labels[x.status],x.stock,x.inbound,x.p.forecast,x.target,x.order,edits.has(x.p.code)?'Preview':window.ledger?'Saved':'Sample',blended?'Blend':'Original'])];
   const csv=out.map(r=>r.map(y=>'"'+String(y).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Nexorit_Stock_Simulation.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
  }

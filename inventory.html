@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Inventory</title><link rel="stylesheet" href="style.css"></head><body data-view="inventory"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="">Dashboard</a><a data-page="forecast" href="forecast.html" class="">Forecast</a><a data-page="inventory" href="inventory.html" class="active">Inventory</a><a data-page="pricing" href="pricing.html" class="">Pricing</a><a data-page="affinity" href="affinity.html" class="">Affinity</a></nav><button id="animate">Ⅱ Pause motion</button></div></header><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Inventory</title><link rel="stylesheet" href="style.css"></head><body data-view="inventory"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="">Dashboard</a><a data-page="forecast" href="forecast.html" class="">Forecast</a><a data-page="inventory" href="inventory.html" class="active">Inventory</a><a data-page="pricing" href="pricing.html" class="">Pricing</a><a data-page="affinity" href="affinity.html" class="">Affinity</a><a data-page="research" href="research.html" class="">Research</a></nav><button id="animate">Ⅱ Pause motion</button><button id="model">Switch model</button></div></header><main>
 <div hidden="hidden"><div class="row intro">
 <div><h1>Merchandising desk</h1></div>
 </div>
@@ -40,13 +40,22 @@
 <div class="presets" style="margin-top:15px"><button data-case="88">Low stock</button><button data-case="500">Surplus</button><button data-case="40">Protect margin</button></div>
 </div></div>
 </div></div>
-</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　03</span><a data-page="pricing" href="pricing.html" class="">Next · Pricing →</a></div><h1 id="heading">Inventory</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>Original model mein Party Bunting chuno. Stock 88, inbound 0 aur cost ratio 2:1 rakho. Target 150 hai, isliye order 62 hai. Inbound 50 karne se order 12 ho jayega. Inbound ka matlab pehle se order kiya hua maal hai. Target mein forecast ki uncertainty bhi shamil hai.</p></details><p class="muted" id="period"></p><div class="finder">
+</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　03</span><a data-page="pricing" href="pricing.html" class="">Next · Pricing →</a></div><h1 id="heading">Inventory</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>Saved inventory mein physical movements confirm karo. Neeche planner ke inputs sirf preview hain. Original model mein Party Bunting chuno. Stock 88, inbound 0 aur cost ratio 2:1 rakho. Target 150 hai, isliye order 62 hai. Inbound 50 karne se order 12 ho jayega. Inbound ka matlab pehle se order kiya hua maal hai. Target mein forecast ki uncertainty bhi shamil hai.</p></details><p class="muted" id="period"></p><div class="finder">
 <input type="search" id="query" aria-label="Search product" placeholder="Search SKU or product">
 <select id="product" aria-label="Selected product"></select>
 <button id="reset">Reset scenario</button>
 </div>
 <div id="notice" role="status"></div>
-<output id="healthBadge" aria-live="polite"></output><div id="panel"><div id="focus"><section>
+<output id="healthBadge" aria-live="polite"></output><section id="ledgerPanel"><div class="row"><h2>Saved inventory</h2><a href="/api/export.xlsx" id="downloadBook">Export Excel ↓</a></div>
+<p id="savedItem"></p>
+<div class="row"><strong id="savedUnits"></strong><span id="savedStatus"></span></div>
+<p class="muted">Record units physically received or removed. No supplier order is placed. The planner below is a preview only.</p>
+<form id="moveForm"><label>Movement<select id="moveType"><option value="restock">Restock · received</option><option value="remove">Remove · sold or issued</option></select></label>
+<label>Quantity<input id="moveQty" type="number" required="" min="1" max="10000000" step="1"></label>
+<button class="primary" id="saveMove" type="submit">Confirm restock</button></form>
+<p role="status" id="moveNote"></p>
+<details open=""><summary>Recent transactions · last 25 for this SKU</summary><div class="stockScroll"><table><thead><tr><th>Local time</th><th>Action</th><th>Qty</th><th>Before</th><th>After</th></tr></thead><tbody id="movements"></tbody></table></div><small id="historyNote"></small></details></section>
+<div id="panel"><div id="focus"><section>
 <div class="row"><h2>Stock planner</h2><span class="tag">What-if</span></div>
 <p class="muted">Edit the sample assumptions below. Stock and cost are absent from the invoices.</p>
 <div class="inputs">
@@ -67,4 +76,4 @@
 </div><div class="scene"><canvas id="world" width="1280" height="960" aria-label="Interactive 3D inventory shelves"></canvas>
 <div class="caption"><span>Drag to rotate · Full rack at twice the target</span><button id="motion">Pause</button></div></div></div><footer class="muted">Online Retail II · Historical simulation · All prices in GBP · Review before acting</footer>
 </main>
-<script src="data.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="views.js"></script><script src="commerce.js"></script></body></html>
+<script src="data.js"></script><script src="blend.js"></script><script src="review.js"></script><script src="evidence.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="views.js"></script><script src="commerce.js"></script><script src="ledger.js"></script></body></html>

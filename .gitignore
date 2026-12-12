@@ -4,3 +4,9 @@ __pycache__/
 .env
 online_retail_II.xlsx
 ~$*.xlsx
+instance/
+*.sqlite3*
+.venv*/
+*.csv
+*.xls
+*.xlsx
