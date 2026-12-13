@@ -58,10 +58,10 @@ function drawList(){
   name.textContent=x.p.name.toLowerCase();code.textContent=x.p.code+(edits.has(x.p.code)?' · Preview':window.ledger?' · Saved':' · Sample');name.append(code);
   cell(labels[x.status]).className='tone'+x.status;
   [x.stock,x.inbound,Math.round(x.p.forecast),x.target,x.order].forEach(cell);
-  const a=document.createElement('a'),dest=x.status===3?'pricing':'inventory';
+  const a=document.createElement('a'),dest=x.status===3?'pricing':'dashboard';
   const u=keep(new URLSearchParams({sku:x.p.code,model:blended?'blend':'original'}));
   if(x.p.code===current.code&&decision){u.set('floor',decision.margin_floor_pct);u.set('cost',decision.unit_cost_gbp)}
-  a.href=dest+'.html?'+u;
+  a.href=dest+'.html?'+u+(dest==='dashboard'?'#ledgerPanel':'');
   a.textContent=x.status===3?'Review price ↗':x.order?'Restock ↗':x.status===0?'Check inbound ↗':'Inspect ↗';
   cell('').append(a);tbody.append(tr)
  }

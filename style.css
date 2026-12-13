@@ -214,3 +214,22 @@ body.still :is(section,article,details,aside,.tiles a){animation:none}
 #ledgerPanel p{margin:12px 0}#ledgerPanel strong{font-size:23px;color:#532456}
 #moveForm{display:flex;align-items:end;flex-wrap:wrap;gap:12px}
 #moveForm label{flex:1;min-width:155px}#moveForm button{padding:12px 20px;margin:0}#ledgerPanel table{min-width:470px}
+
+header nav a[href*="least-loss"]{background:#5b348a;color:white;border-radius:22px}
+header nav a[href*="least-loss"].active{background:#45256d;box-shadow:0 0 0 3px #e5cafa}
+#ledgerPanel{scroll-margin-top:120px}
+#planning,.insight{margin:20px 0;padding:clamp(15px,2vw,28px);background:#fffaf5;border-radius:24px;border:1px solid #f2d8cc;color:#372443}
+#planning h2,.insight h2{margin:10px 0}
+#planning p,.insight p{margin:10px 0;line-height:1.55;color:#5f495b}
+.planInputs,#planCards,.analysisGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.planInputs label{display:block;font-size:13px;font-weight:700}
+.planInputs [hidden]{display:none}
+.planInputs input,.planInputs select{width:100%;display:block;margin-top:6px}
+#planCards article{margin:0;padding:18px;border-radius:18px;background:#f3eaff;color:#412564}
+#planCards article:first-child{background:#ffe8dc}
+#planCards article:last-child{background:#d9f5ec;color:#185747}
+#planCards strong{display:block;font-size:clamp(22px,2.2vw,34px);color:inherit}
+#planning details{margin-top:18px}
+#planning a{color:#a22249;font-weight:bold}
+.analysisGrid .insight{min-width:0;overflow-wrap:anywhere}
+@media(max-width:950px){.planInputs,#planCards,.analysisGrid{grid-template-columns:1fr}}

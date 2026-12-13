@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Forecast</title><link rel="stylesheet" href="style.css"></head><body data-view="forecast"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="">Dashboard</a><a data-page="forecast" href="forecast.html" class="active">Forecast</a><a data-page="inventory" href="inventory.html" class="">Inventory</a><a data-page="pricing" href="pricing.html" class="">Pricing</a><a data-page="affinity" href="affinity.html" class="">Affinity</a><a data-page="research" href="research.html" class="">Research</a></nav><button id="animate">Ⅱ Pause motion</button><button id="model">Switch model</button></div></header><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Forecast</title><link rel="stylesheet" href="style.css"></head><body data-view="forecast"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="">Dashboard</a><a data-page="forecast" href="forecast.html" class="active">Forecast</a><a data-page="pricing" href="pricing.html" class="">Pricing</a><a data-page="least-loss" href="least-loss.html" class="">Least Loss</a><a data-page="analytics" href="analytics.html" class="">Analytics</a></nav><button id="animate">Ⅱ Pause motion</button><button id="model">Switch model</button></div></header><main>
 <div hidden="hidden"><div class="row intro">
 <div><h1>Merchandising desk</h1></div>
 <button class="primary" id="export">Download decision ↓</button>
@@ -33,7 +33,6 @@
 <div id="anchor"></div>
 </section>
 </div>
-<details id="methods"><summary>Model performance &amp; decision rules</summary><div id="report"></div></details>
 <div class="hero"><div class="wrap"><div class="copy">
 <div class="kicker">Retail intelligence　 /　 TEAM06</div>
 <h1>3D warehouse<br><em>Stock simulator.</em></h1>
@@ -46,13 +45,31 @@
 <div class="presets" style="margin-top:15px"><button data-case="88">Low stock</button><button data-case="500">Surplus</button><button data-case="40">Protect margin</button></div>
 </div></div>
 </div></div>
-</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　02</span><a data-page="inventory" href="inventory.html" class="">Next · Inventory →</a></div><h1 id="heading">Forecast</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>SKU product ka unique code hai. Pehle 13 bars pichhle hafton ki sales hain. Last orange bar agle hafte ka estimate hai. Original Party Bunting mein 105 units last week bike, 4-week average 228.25 tha aur next forecast 148 hai. Weekly values kholkar actual aur predicted numbers compare karo.</p></details><p class="muted" id="period"></p><div class="finder">
+</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　03</span><a data-page="pricing" href="pricing.html" class="">Next · Pricing →</a></div><h1 id="heading">Forecast</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>SKU product ka unique code hai. Pehle 13 bars pichhle hafton ki sales hain. Last orange bar agle hafte ka estimate hai. Original Party Bunting mein 105 units last week bike, 4-week average 228.25 tha aur next forecast 148 hai. Weekly values kholkar actual aur predicted numbers compare karo. Monthly aur season ke numbers alag time periods ke hain. Inhe jodna mat.</p></details><p class="muted" id="period"></p><div class="finder">
 <input type="search" id="query" aria-label="Search product" placeholder="Search SKU or product">
 <select id="product" aria-label="Selected product"></select>
 <button id="reset">Reset scenario</button>
 </div>
 <div id="notice" role="status"></div>
-<output id="healthBadge" aria-live="polite"></output><div id="panel"><div id="focus"><section>
+<output id="healthBadge" aria-live="polite"></output><section id="planning">
+<small>DEMAND PLANNER　 /　 HISTORICAL SIMULATION</small>
+<h2 id="planName"></h2>
+<p>From 5 Dec 2011 · Forecast units sold and plan replenishment. Compare periods separately. They overlap.</p>
+<div class="planInputs">
+<label>Season · UK calendar<select id="season"><option value="1">Winter · remaining</option><option value="2">Spring 2012</option><option value="3">Summer 2012</option><option value="4">Autumn 2012</option></select></label>
+<label>Extra buffer % · month &amp; season<input id="buffer" type="number" min="0" max="100" step="1" value="0"></label>
+<label id="openingLabel" hidden>Expected units at season start, incl. inbound<input id="opening" type="number" min="0" max="10000000" value="0"></label>
+</div>
+<div id="planCards" aria-live="polite"></div>
+<p id="planNote"></p>
+<a data-page="dashboard" href="dashboard.html">Manage stock on Dashboard →</a>
+<details><summary>How we estimate demand · model check</summary>
+<p>Weekly uses the selected model and its error-based target. Monthly and seasonal use a fixed 50/50 blend of Extra Trees and the last four weeks’ average. Features include recent sales, variability, forecast distance, time of year and the same week 52 weeks earlier. Boundary weeks are split evenly across days.</p>
+<p>One development check on 200 SKUs from 5 Sep 2011. Mean absolute error in units per product, lower is better. The catalogue was selected using later data. This is not independent validation.</p>
+<div id="planScores"></div>
+<p>Two years of sales give limited seasonal evidence. The 91-day check does not measure accuracy a year ahead. Review long-range estimates regularly. No lead time, supplier minimum or spending limit is applied here.</p></details>
+</section>
+<div id="panel"><div id="focus"><section>
 <div class="row"><span class="tag" id="sku"></span><small id="price"></small></div>
 <h2 id="name"></h2>
 <div class="metrics">
@@ -65,6 +82,7 @@
 <details><summary>Weekly values &amp; backtest</summary><p id="history"></p></details>
 </section>
 </div><div class="scene"><canvas id="world" width="1280" height="960" aria-label="Interactive 3D inventory shelves"></canvas>
-<div class="caption"><span>Drag to rotate · 13 weeks + forecast in gold</span><button id="motion">Pause</button></div></div></div><footer class="muted">Online Retail II · Historical simulation · All prices in GBP · Review before acting</footer>
+<div class="caption"><span>Drag to rotate · 13 weeks + forecast in gold</span><button id="motion">Pause</button></div></div></div><div id="validation"></div><details id="methods"><summary>Model performance &amp; decision rules</summary><div id="report"></div></details>
+<footer class="muted">Online Retail II · Historical simulation · All prices in GBP · Review before acting</footer>
 </main>
-<script src="data.js"></script><script src="blend.js"></script><script src="review.js"></script><script src="evidence.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="views.js"></script><script src="commerce.js"></script><script src="ledger.js"></script></body></html>
+<script src="data.js"></script><script src="blend.js"></script><script src="review.js"></script><script src="evidence.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="horizons.js"></script><script src="calendar.js"></script><script src="views.js"></script><script src="categories.js"></script><script src="commerce.js"></script><script src="ledger.js"></script></body></html>

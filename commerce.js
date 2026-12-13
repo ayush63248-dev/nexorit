@@ -14,10 +14,10 @@
  if(page!=='index')return;
  const featured=['85099B','22423','22197','47566'];
  const list=[...featured.map(code=>byCode.get(code)),...items.filter(p=>!featured.includes(p.code))];
- const groups=['All products','Bags','Party & baking','Home & gifts'];
- const category=p=>/BAG|SHOPPER|PURSE/.test(p.name)?1:/BUNTING|PARTY|POPCORN|CAKE|BAKING|MUFFIN/.test(p.name)?2:3;
+ const groups=catalogue.labels;
+ const category=p=>catalogue.ids[p.code];
  let group=0,offsetShop=0;
- groups.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{group=i;offsetShop=0;renderShop()};el('categories').append(b)});
+ groups.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v+' · '+(i?list.filter(p=>category(p)===i).length:list.length);b.onclick=()=>{group=i;offsetShop=0;renderShop()};el('categories').append(b)});
  function renderShop(){
  const q=el('shopQuery').value.trim().toLowerCase();
  const pool=list.filter(p=>(!group||category(p)===group)&&(byCode.has(q.toUpperCase())?p.code===q.toUpperCase():(p.code+' '+p.name).toLowerCase().includes(q)));
@@ -29,9 +29,9 @@
  const card=document.createElement('a');card.className='merchCard '+icon;
  const u=keep(new URLSearchParams({sku:p.code,model:blended?'blend':'original'}));
  if(decision&&current.code===p.code){u.set('floor',decision.margin_floor_pct);u.set('cost',decision.unit_cost_gbp)}
- card.href='inventory.html?'+u;
+ card.href='dashboard.html?'+u+'#ledgerPanel';
  card.innerHTML='<div class="art"><img alt="" src="'+icon+'.svg"><span class="tone'+status+'">'+labels[status]+'</span></div><div class="descr"><small></small><h3></h3><div class="row"><strong>'+money(p.price)+'</strong><b>Manage →</b></div></div>';
- card.querySelector('h3').textContent=p.name.toLowerCase();card.querySelector('small').textContent='SKU '+p.code+' · '+stock+' on hand';host.append(card)
+ card.querySelector('h3').textContent=p.name.toLowerCase();card.querySelector('small').textContent=groups[category(p)]+' · '+p.code+' · '+stock+' on hand';host.append(card)
  }
  put('shopCount',(pool.length?(offsetShop+1)+'–'+Math.min(pool.length,offsetShop+4)+' of '+pool.length:'No matches')+' · Inventory demo · Median prices · Illustrative artwork');
  el('prevShop').disabled=!offsetShop;el('nextShop').disabled=offsetShop+4>=pool.length

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Least Loss Prediction</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="loss.css"></head>
+<body><header><div><a href="index.html" class="brand"><span class="mark"></span>NEXORIT</a><nav><a href="index.html" >Home</a><a href="dashboard.html" >Dashboard</a><a href="forecast.html" >Forecast</a><a href="pricing.html" >Pricing</a><a href="least-loss.html" class="active">Least Loss</a><a href="analytics.html" >Analytics</a></nav></div></header>
+<main>
+<div class="lead"><div><small>RESTOCK PLANNER　 /　 ONE WEEK</small><h1>Least Loss Prediction</h1><p>Compare a new order with buying nothing this week.</p></div><div id="source"></div></div>
+<form id="controls">
+<div class="row"><h2>Plan a purchase</h2><button type="reset">Reset preview</button></div>
+<div class="settings">
+<label>Scope<select id="scope"><option value="one">Selected product</option><option value="all">All 200 products</option></select></label>
+<label>Spending limit (£)<input id="budget" type="number" min="0" max="10000000" required step=".01" value="300"></label>
+<label>Goal<select id="goal"><option value="1">Minimize loss</option><option value="0.5">Balanced</option><option value="0">Maximize contribution</option></select></label>
+<label>Weekly holding cost (% of cost)<input id="hold" type="number" min="0" max="100" value="5" required step=".1"></label>
+<label>Extra shortage cost (£ per unit)<input id="penalty" type="number" min="0" max="1000" value="0.50" required step=".01"></label></div>
+<div class="settings edit">
+<label class="wide">Edit one product<select id="pick"></select></label>
+<label>On hand (units)<input id="on" type="number" min="0" max="10000000" required></label>
+<label>Inbound (units)<input id="incoming" type="number" min="0" max="10000000" required></label>
+<label>Unit cost (£)<input id="unit" type="number" min=".01" max="100000" step=".01" required></label>
+</div>
+<div class="row"><small id="productInfo"></small><button class="primary" type="submit">Calculate plan →</button></div>
+<small>Starting costs assume 60% of the reference price. Inputs are temporary. No order is placed or stock changed.</small>
+</form>
+<p id="noticePlan" role="status"></p>
+<div class="band"><div>Order units<strong id="qty"></strong></div><div>Spend<strong id="spend"></strong></div><div>Remaining<strong id="left"></strong></div><div>Products to order<strong id="n"></strong></div></div>
+<div class="panels">
+<section class="loss"><h2>Loss prediction</h2><p>Estimated shortage and leftover cost</p><strong id="loss"></strong><div id="lossRows"></div><b id="saved"></b></section>
+<section class="profit"><h2>Profit prediction</h2><p>Expected gross profit after holding cost</p><strong id="profit"></strong><div id="profitRows"></div><b id="gain"></b></section></div>
+<section><div class="row"><h2>Purchase priorities</h2><button id="download">Download CSV ↓</button></div><p id="reason"></p><div class="scroll"><table><thead><tr><th>Product</th><th>Available</th><th>Median demand</th><th>Order</th><th>Spend</th><th>Loss avoided</th><th>Profit change</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details><summary>Model, assumptions and backtest</summary>
+<p id="modelInfo"></p>
+<p>Each SKU has ten sales scenarios from quantile gradient boosting. We give each scenario equal weight. Sales are a proxy for demand. The last eight weeks were previously used in development. The backtest measures demand error, not profit accuracy.</p>
+<p>Loss = missed units × (positive unit margin + extra shortage cost) + holding cost on leftovers. Profit = units sold × (price − cost) − holding cost. This is contribution before fixed expenses and taxes. Do not add avoided loss to profit, as they overlap.</p>
+<p>Orders arrive before the week starts. Unsold stock retains value. No quantity discounts, lead times, supplier fees or price changes are modelled. Loss mode includes the full extra shortage penalty, balanced uses half, profit mode uses none. The solver skips items with nonpositive unit margin. Historical invoice data has no observed unit costs or realized loss labels.</p></details>
+<details><summary>Hinglish demo guide</summary><p>Party Bunting select karo. Budget £300 rakho, phir £100 karke Calculate dabao. Order, bacha hua budget aur estimated profit compare karo. All 200 products mein dekho budget sabse pehle kahan allocate hota hai. Ye historical simulation hai. Stock receive hone ke baad hi Dashboard par confirm karo.</p></details>
+</main><script src="data.js"></script><script src="loss_data.js"></script><script src="loss.js"></script></body></html>

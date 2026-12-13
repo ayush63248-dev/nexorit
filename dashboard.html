@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Dashboard</title><link rel="stylesheet" href="style.css"></head><body data-view="dashboard"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="active">Dashboard</a><a data-page="forecast" href="forecast.html" class="">Forecast</a><a data-page="inventory" href="inventory.html" class="">Inventory</a><a data-page="pricing" href="pricing.html" class="">Pricing</a><a data-page="affinity" href="affinity.html" class="">Affinity</a><a data-page="research" href="research.html" class="">Research</a></nav><button id="animate">Ⅱ Pause motion</button><button id="model">Switch model</button></div></header><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Dashboard</title><link rel="stylesheet" href="style.css"></head><body data-view="dashboard"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="active">Dashboard</a><a data-page="forecast" href="forecast.html" class="">Forecast</a><a data-page="pricing" href="pricing.html" class="">Pricing</a><a data-page="least-loss" href="least-loss.html" class="">Least Loss</a><a data-page="analytics" href="analytics.html" class="">Analytics</a></nav><button id="animate">Ⅱ Pause motion</button><button id="model">Switch model</button></div></header><main>
 <div hidden="hidden"><div class="row intro">
 <div><h1>Merchandising desk</h1></div>
 </div>
@@ -23,28 +23,11 @@
 <small id="pairNote"></small>
 </section>
 </div>
-<section>
-<div class="row"><h2>Merchandising agent</h2><span class="tag">What-if</span></div>
-<p class="muted">Edit the sample assumptions below. Stock and cost are absent from the invoices.</p>
-<div class="inputs">
-<label>On hand · units<input id="stock" type="number" min="0" max="10000000" step="1"></label>
-<label>Inbound · units<input id="inbound" type="number" min="0" max="10000000" step="1" value="0"></label>
-<label>Unit cost · £<input id="cost" type="number" min="0.01" step="0.01" max="100000"></label>
-<label>Margin floor · %<input id="floor" type="number" min="0" max="99" value="25" step="1"></label>
-</div>
-<label>Cost of missing one sale vs one leftover unit
-<select id="penalty"><option value="1">Equal costs · 1:1</option><option value="2" selected>Stockout costs twice as much · 2:1</option><option value="4">Stockout costs four times as much · 4:1</option></select></label>
-<div class="result" aria-live="polite">
-<div class="tag">Suggested order</div><strong id="buy"></strong>
-<p id="orderReason"></p><hr>
-<b id="promo"></b><p id="offer"></p>
-</div>
-<div class="muted" id="why"></div>
-<p id="risk"></p>
-<div id="anchor"></div>
-</section>
 </div>
 <details id="methods"><summary>Model performance &amp; decision rules</summary><div id="report"></div></details>
+<b id="promo"></b><p id="offer"></p>
+<div id="anchor"></div>
+<p id="risk"></p>
 <div class="hero"><div class="wrap"><div class="copy">
 <div class="kicker">Retail intelligence　 /　 TEAM06</div>
 <h1>3D warehouse<br><em>Stock simulator.</em></h1>
@@ -57,7 +40,7 @@
 <div class="presets" style="margin-top:15px"><button data-case="88">Low stock</button><button data-case="500">Surplus</button><button data-case="40">Protect margin</button></div>
 </div></div>
 </div></div>
-</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　01</span><a data-page="forecast" href="forecast.html" class="">Next · Forecast →</a></div><h1 id="heading">Dashboard</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>Upar status card chuno, phir SKU ya naam search karo. Restock se Inventory aur Review price se Pricing khulta hai. CSV mein poori filtered list aati hai. Neeche Product detail mein selected item ka summary hai. On hand abhi ka stock hai. Available mein incoming stock bhi judta hai. Stockout ka matlab shelf par zero hai, bhale hi shipment aa rahi ho.</p></details><p class="muted" id="period"></p><section class="board">
+</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　02</span><a data-page="forecast" href="forecast.html" class="">Next · Forecast →</a></div><h1 id="heading">Dashboard</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>Upar status card chuno, phir SKU ya naam search karo. Restock se Saved inventory aur Review price se Pricing khulta hai. CSV mein poori filtered list aati hai. Neeche Product detail mein selected item ka summary hai. On hand abhi ka stock hai. Available mein incoming stock bhi judta hai. Stockout ka matlab shelf par zero hai, bhale hi shipment aa rahi ho. Saved inventory mein physical movements confirm karo. Neeche planner ke inputs sirf preview hain. Original model mein Party Bunting chuno. Stock 88, inbound 0 aur cost ratio 2:1 rakho. Target 150 hai, isliye order 62 hai. Inbound 50 karne se order 12 ho jayega. Inbound ka matlab pehle se order kiya hua maal hai. Target mein forecast ki uncertainty bhi shamil hai.</p></details><p class="muted" id="period"></p><section class="board">
 <div class="row"><h2>Stock overview</h2><small>200 SKUs · Saved stock with scenario previews</small></div>
 <div id="healthCards"></div>
 <div class="row"><input type="search" aria-label="Filter stock list" placeholder="Filter by SKU or product" id="lookup"><button id="csvStock">Export filtered CSV ↓</button></div>
@@ -73,8 +56,34 @@
 <button id="reset">Reset scenario</button>
 </div>
 <div id="notice" role="status"></div>
-<output id="healthBadge" aria-live="polite"></output><div id="panel"><div id="focus"><section><h2 id="summaryName"></h2><div id="metrics"></div><p id="summaryText"></p></section><button class="primary" id="export">Download decision ↓</button>
+<output id="healthBadge" aria-live="polite"></output><section id="ledgerPanel"><div class="row"><h2>Saved inventory</h2><a href="/api/export.xlsx" id="downloadBook">Export Excel ↓</a></div>
+<p id="savedItem"></p>
+<div class="row"><strong id="savedUnits"></strong><span id="savedStatus"></span></div>
+<p class="muted">Record units physically received or removed. No supplier order is placed. The planner below is a preview only.</p>
+<form id="moveForm"><label>Movement<select id="moveType"><option value="restock">Restock · received</option><option value="remove">Remove · sold or issued</option></select></label>
+<label>Quantity<input id="moveQty" type="number" required="" min="1" max="10000000" step="1"></label>
+<button class="primary" id="saveMove" type="submit">Confirm restock</button></form>
+<p role="status" id="moveNote"></p>
+<details open=""><summary>Recent transactions · last 25 for this SKU</summary><div class="stockScroll"><table><thead><tr><th>Local time</th><th>Action</th><th>Qty</th><th>Before</th><th>After</th></tr></thead><tbody id="movements"></tbody></table></div><small id="historyNote"></small></details></section>
+<div id="panel"><div id="focus"><section><h2 id="summaryName"></h2><div id="metrics"></div><p id="summaryText"></p></section><section>
+<div class="row"><h2>Stock planner</h2><span class="tag">What-if</span></div>
+<p class="muted">Edit the sample assumptions below. Stock and cost are absent from the invoices.</p>
+<div class="inputs">
+<label>On hand · units<input id="stock" type="number" min="0" max="10000000" step="1"></label>
+<label>Inbound · units<input id="inbound" type="number" min="0" max="10000000" step="1" value="0"></label>
+<label>Unit cost · £<input id="cost" type="number" min="0.01" step="0.01" max="100000"></label>
+<label>Margin floor · %<input id="floor" type="number" min="0" max="99" value="25" step="1"></label>
+</div>
+<label>Cost of missing one sale vs one leftover unit
+<select id="penalty"><option value="1">Equal costs · 1:1</option><option value="2" selected>Stockout costs twice as much · 2:1</option><option value="4">Stockout costs four times as much · 4:1</option></select></label>
+<div class="result" aria-live="polite">
+<div class="tag">Suggested order</div><strong id="buy"></strong>
+<p id="orderReason"></p><hr hidden="hidden">
+</div>
+<div class="muted" id="why"></div>
+</section>
+<button class="primary" id="export">Download decision ↓</button>
 </div><div class="scene"><canvas id="world" width="1280" height="960" aria-label="Interactive 3D inventory shelves"></canvas>
 <div class="caption"><span>Drag to rotate · Stock · target · forecast</span><button id="motion">Pause</button></div></div></div><footer class="muted">Online Retail II · Historical simulation · All prices in GBP · Review before acting</footer>
 </main>
-<script src="data.js"></script><script src="blend.js"></script><script src="review.js"></script><script src="evidence.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="views.js"></script><script src="commerce.js"></script><script src="ledger.js"></script></body></html>
+<script src="data.js"></script><script src="blend.js"></script><script src="review.js"></script><script src="evidence.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="horizons.js"></script><script src="calendar.js"></script><script src="views.js"></script><script src="categories.js"></script><script src="commerce.js"></script><script src="ledger.js"></script></body></html>

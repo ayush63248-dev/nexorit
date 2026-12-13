@@ -9,9 +9,9 @@ if not errorlevel 1 goto ready
 py -3 -m venv .venv-web
 if errorlevel 1 goto fail
 :ready
-".venv-web\Scripts\python.exe" -c "import flask, openpyxl" >nul 2>nul
-if errorlevel 1 ".venv-web\Scripts\python.exe" -m pip install -r web-requirements.txt
+".venv-web\Scripts\python.exe" -c "import flask, openpyxl, scipy.optimize" >nul 2>nul
+if errorlevel 1 ".venv-web\Scripts\python.exe" -m pip install -r day2-requirements.txt
 if errorlevel 1 goto fail
-".venv-web\Scripts\python.exe" server.py --open
+".venv-web\Scripts\python.exe" day2_server.py
 :fail
 pause

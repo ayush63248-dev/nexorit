@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Pricing</title><link rel="stylesheet" href="style.css"></head><body data-view="pricing"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="">Dashboard</a><a data-page="forecast" href="forecast.html" class="">Forecast</a><a data-page="inventory" href="inventory.html" class="">Inventory</a><a data-page="pricing" href="pricing.html" class="active">Pricing</a><a data-page="affinity" href="affinity.html" class="">Affinity</a><a data-page="research" href="research.html" class="">Research</a></nav><button id="animate">Ⅱ Pause motion</button><button id="model">Switch model</button></div></header><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexorit · Pricing</title><link rel="stylesheet" href="style.css"></head><body data-view="pricing"><header><div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NEXORIT</div><nav><a data-page="index" href="index.html" class="">Home</a><a data-page="dashboard" href="dashboard.html" class="">Dashboard</a><a data-page="forecast" href="forecast.html" class="">Forecast</a><a data-page="pricing" href="pricing.html" class="active">Pricing</a><a data-page="least-loss" href="least-loss.html" class="">Least Loss</a><a data-page="analytics" href="analytics.html" class="">Analytics</a></nav><button id="animate">Ⅱ Pause motion</button><button id="model">Switch model</button></div></header><main>
 <div hidden="hidden"><div class="row intro">
 <div><h1>Merchandising desk</h1></div>
 </div>
@@ -16,12 +16,6 @@
 <div class="row"><small class="legend"><span><i class="dot"></i>Actual sales</span><span><i class="dot"></i>ML forecast</span></small><small id="error"></small></div>
 <details><summary>Weekly values &amp; backtest</summary><p id="history"></p></details>
 </section>
-<section>
-<h2>Frequently bought together</h2>
-<p class="muted">Select a product to inspect its forecast. Pairing uses the last 26 complete weeks.</p>
-<div id="pairs"></div>
-<small id="pairNote"></small>
-</section>
 </div>
 </div>
 <details id="methods"><summary>Model performance &amp; decision rules</summary><div id="report"></div></details>
@@ -37,7 +31,7 @@
 <div class="presets" style="margin-top:15px"><button data-case="88">Low stock</button><button data-case="500">Surplus</button><button data-case="40">Protect margin</button></div>
 </div></div>
 </div></div>
-</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　04</span><a data-page="affinity" href="affinity.html" class="">Next · Affinity →</a></div><h1 id="heading">Pricing</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>Party Bunting ka stock 500, inbound 0, cost £2.97 aur minimum margin 25% rakho. Offer £4.21 aayega. Margin floor 40% karo aur price £4.95 par lautega. Suggested offer pehle test karna hoga. Isse actual price automatically update nahi hota.</p></details><p class="muted" id="period"></p><div class="finder">
+</div><div class="trail"><span class="kicker">TEAM06　/　CODE603　 •　04</span><a data-page="least-loss" href="least-loss.html" class="">Next · Least Loss →</a></div><h1 id="heading">Pricing</h1><details class="guide"><summary>How to use this page · Hinglish</summary><p>Party Bunting ka stock 500, inbound 0, cost £2.97 aur minimum margin 25% rakho. Offer £4.21 aayega. Margin floor 40% karo aur price £4.95 par lautega. Suggested offer pehle test karna hoga. Isse actual price automatically update nahi hota. Product select karo aur dekho ki uske saath kaunse items ek hi invoice mein aaye. 374 of 857 ka matlab 857 Party Bunting baskets mein se 374 mein Spotty Bunting bhi tha. Lift 5.55× batata hai ki yeh product in baskets mein overall rate se kitna zyada common tha. Partner par click karke uski list dekho.</p></details><p class="muted" id="period"></p><div class="finder">
 <input type="search" id="query" aria-label="Search product" placeholder="Search SKU or product">
 <select id="product" aria-label="Selected product"></select>
 <button id="reset">Reset scenario</button>
@@ -64,7 +58,13 @@
 <div id="anchor"></div>
 </section>
 <button class="primary" id="export">Download decision ↓</button>
+<section>
+<h2>Frequently bought together</h2>
+<p class="muted">Select a product to inspect its forecast. Pairing uses the last 26 complete weeks.</p>
+<div id="pairs"></div>
+<small id="pairNote"></small>
+</section>
 </div><div class="scene"><canvas id="world" width="1280" height="960" aria-label="Interactive 3D inventory shelves"></canvas>
 <div class="caption"><span>Drag to rotate · Unit cost · offer · list price</span><button id="motion">Pause</button></div></div></div><footer class="muted">Online Retail II · Historical simulation · All prices in GBP · Review before acting</footer>
 </main>
-<script src="data.js"></script><script src="blend.js"></script><script src="review.js"></script><script src="evidence.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="views.js"></script><script src="commerce.js"></script><script src="ledger.js"></script></body></html>
+<script src="data.js"></script><script src="blend.js"></script><script src="review.js"></script><script src="evidence.js"></script><script src="state.js"></script><script src="stock.js"></script><script src="app.js"></script><script src="scene.js"></script><script src="horizons.js"></script><script src="calendar.js"></script><script src="views.js"></script><script src="categories.js"></script><script src="commerce.js"></script><script src="ledger.js"></script></body></html>

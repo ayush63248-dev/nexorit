@@ -1,11 +1,11 @@
 (()=>{
 const online=!!window.ledger;
 const bar=document.createElement('div');bar.className='ledgerBar';
-bar.textContent=online?'SQLite connected · Initial stock simulated · Save movements in Inventory':'Preview only · Run START_WINDOWS.bat to save inventory';
+bar.textContent=online?'SQLite connected · Initial stock simulated · Save movements in Dashboard':'Preview only · Run python day2_server.py to save dashboard';
 document.querySelector('header').after(bar);
-if(!online){if(page==='inventory')el('ledgerPanel').hidden=true;return}
+if(!online){if(page==='dashboard')el('ledgerPanel').hidden=true;return}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-if(page!=='inventory')return;
+if(page!=='dashboard')return;
 let previous='',pending=false,serial=0;
 const button=el('saveMove'),qty=el('moveQty'),type=el('moveType');
 async function historyFor(code){
